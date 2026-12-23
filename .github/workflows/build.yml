@@ -22,6 +22,10 @@ jobs:
           curl -fsSL -o chakra.ttf $base/chakrapetch/ChakraPetch-Regular.ttf
           curl -fsSL -o chakrabold.ttf $base/chakrapetch/ChakraPetch-SemiBold.ttf
           curl -fsSL -o mono.ttf $base/sharetechmono/ShareTechMono-Regular.ttf
+      - name: Draw widget thumbnails
+        run: |
+          pip install pillow
+          python3 make_previews.py
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
